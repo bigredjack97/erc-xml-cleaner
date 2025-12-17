@@ -1,0 +1,207 @@
+K/ARTableRight>
+</ARTableRow>
+<ARTableRow>
+<ARTableLeft>EG D011A</ARTableLeft>
+<ARBlank></ARBlank>
+<ARTableMiddle>
+<ARText>SPC-24100</ARText>
+<ARTextNL>(1) SFC-10000 (2) SFC-24100</ARTextNL>
+</ARTableMiddle>
+<ARBlank></ARBlank>
+<ARTableRight>
+<ARText>SEE NOTE</ARText>
+<ARTextNL>(1) By NOTAM (2) OCNL By NOTAM</ARTextNL>
+</ARTableRight> </ ARTableRow>
+<ARTableRow>
+<ARTableLeft>EG D011B</ARTableLeft>
+<ARBlank></ARBlank>
+<ARTableMiddle>
+<ARText>SFC-24100</ARText>
+<ARTextNL> (1) SFC-4500 (2) SFC-24100</ARTextNL>
+</ARTableMiddle>
+<ARBlank></ARBlank>
+<ARTableRight>
+<ARText>SEE NOTE</ARText>
+<ARTextNL>(1) By NOTAM (2) OCNL By NOTAM</ARTextNL>
+</ARTableRight> </ ARTableRow> < ARTableRow>
+<ARTableLeft>EG D011C</ARTableLeft>
+<ARBlank></ARBlank>
+<ARTableMiddle>
+<ARText>SFC-24100</ARText>
+<ARTextNL>(1) SFC-10000 (2) SFC-24100</ARTextNL>
+</ARTableMiddle>
+<ARBlank></ARBlank>
+<KARTableRight>
+<KARText>SEE NOTE</ARText>
+<KARTExENL>(1) BY NOTAM (2) OCNL By NOTAMK/ARTexENL>
+<K/ARTableRight>
+</ARTableRow>
+<KARTableRow>
+<ARTableLeft>EG D012</ARTableLeft>
+<KARBlank></ARBlank>
+<ARTableMiddle:
+<KARTExt>S=C-18000</ARText>
+<K/ARTableMiddle>
+<ARBlank*</ARBLank>
+KARTableRight>
+<CACVLFIRText>BERRY HEAD CTA - LONDON ACC - 125.855 (CARDIFF RADAR, CARDIFF RADAR, CARDIFF RADAR) 126.08 132.95 134.755</CACVLFIRText> </ CACVLFIRLine> < CACVLFIRLine>
+<CACVLFIRText>BOSCOMBE DOWN MATZ - BOSCOMBE DOWN APP CON - 126.705</CACVLFIRText>
+</CACVLFIRLine> < CACVLFIRLine>
+<CACVLFIRText>BOURNEMOUTH CTZ - BOURNEMOUTH APP - 119.48 121.5</CACVLFIRText>
+</CACVLFIRLine > < CAOVL-IRLine>
+<CACVLFIRText>BRISTOL CTA - BRISTOL APP - 125.65 136.08</CACVLFIRText>
+</CACVL-IRLine> < CACVLFIRLine>
+<CACVLFIRText>BRISTOL CTZ - BRISTOL RADAR - 125.65</CACVLFIRText>
+</CAOVLFIRLine> < CACVLFIRLine>
+<CACVLFIRText>BRIZE NORTON CTZ - RAF BRIZE NORTON - 119.005 (ZONE TRANSITS ONLY)124.28 (BRIZE RADAR)
+</CACVLFIRText>
+</CACVLFIRLine > < CACVLFIRLine>
+<CACVLFIRText>CARDIFF CTA - CARDIFF APP - 125.855</CACVLFIRText>
+</CACVLFIRLine> < CACVLFIRLine >
+<CACVLFIRText>CARDIFF CTZ - CARDIFF APP - 119.155</CACVLFIRText>
+</CACVLFIRLine> < CACVLFIRLine>
+<CACVLFIRText>CHANNEL ISLANDS CTA - DERSEY APP - 120.45 125.205</CACVLFIRText>
+</CACVLFIRLine> < CACVLFIRLine>
+<CACVLFIRText>CHANNEL ISLANDS CTZ - JERSEY CON - 120.45 125.205</CACVLFIRText>
+</CACVLFIRLine> < CAOVLFIRLine>
+<CACVLFIRText>CHANNEL ISLANDS TCA - JERSEY APP - 120.45 125.205</CACVLFIRText>
+</CACVLFIRLine> < CACVLFIRLine>
+«CACVLFIRTeXt>COTSWOLD CTA - LONDON ACC - 125.65 (BRISTOL RADAR, BRISTOL RADAR) 125.855 (CARDIFF RADAR, CARDIFF RADAR CARDIEF RADAR, CARDURE RADAR, CARDITE RADAR) 133.6 134.755 ( LONDON CONTROL, LONDON CONTROL, LONDON CONTROL, LONDON CONTROL, LONDON CONTROL, LONDON CONTROL, LONDON CONTROL)
+</CACVLFERText> </ CACVLFIRLine>
+<CACVLHIRLine>
+<CACVLFIRText>CULDROSE MATZ - CULDROSE APP CON - 134.055</CACVLFIRText>
+</CACVLFIRLine>
+<CACVL-IRLine>
+<CACVLFIRText>DAVENTRY CTA - LONDON ACC - 121.03</CACVLFIRText>
+</CACVLRIRLine>
+<CACVLFIRLine>
+<CACVLFIRText>FAIRFORD MATZ - BRIZE NORTON - 119.005</CACVLFIRText>
+</CACVLFIRLine>
+<AKD1tto></AKD1tto>
+</ARTableRight>
+</ARTableRow>
+<ARTableRow>
+<ARTableLeft>LF DZDTB22</ARTableLeft>
+<ARBlank></ARBlank>
+<ARTableMiddle>
+<ARDitto></ARDitto>
+</ARTableMiddle>
+<ARBlank></ARBlank>
+<ARTableRight>
+<ARDitto></ARDitto>
+</ARTableRight>
+</ARTableRow>
+<ARTableRow>
+<ARTableLeft>LF DZDTB23</ARTableLeft>
+<ARBlank></ARBlank>
+<ARTableMiddle>
+<ARDitto></ARDitto>
+</ARTableMiddle>
+<ARBlank></ARBlank>
+<ARTableRight>
+<ARDitto></ARDitto>
+</ARTableRight>
+</ARTableRow>
+<ARTableRow>
+<ARTableLeft>LF DZDTB31</ARTableLeft>
+<ARBlank></ARBlank>
+<ARDitto></ARDitto>
+</ARTableMiddle>
+<ARBlank></ARBlank>
+<ARTableRight>
+<ARDitto></ARDitto>
+</ARTableRight>
+</ARTableRow>
+<ARTableRow>
+<ARTableLeft>LF DZDTBB2</ARTableLeft>
+<ARBlank></ARBlank>
+<ARTableMiddle>
+<ARDitto></ARDitto>
+</ARTableMiddle>
+<ARBlank></ARBlank>
+<ARTableRight>
+<ARDitto></ARDitto>
+</ARTableRight>
+</ARTableRow>
+<ARTableLeft>LF DZDTBBB</ARTableLeft>
+<ARBlank></ARBlank>
+<ARTableMiddle>
+<ARText>SFC-2000</ARText>
+</ARTableMiddle>
+<ARTableRight>
+<ARText>By NOTAM, SEE NOTE</ARText>
+<ARTextNL>ACTIVATION BT NOTAM WITH 48HR PRIOR NOTICE FROM 28 APR 25 - 26 APR 26</ARTextNL>
+</ARTableRight>
+</ARTableRow> < ARTableRow>
+<ARTableLeft>LF RZRTLANN1</ARTableLeft>
+<ARBLank>< ARBLank>
+<ARTableMiddle>
+<ARText>SFC-800</ARText>
+</ARTableMiddle>
+<ARBlank></ARBlank>
+<ARTableRight>
+<ARText>02 OCT 25 - 30 SEP 26. SEE NOTE</ARText>
+<ARTextNL>ZRT ACTIVATION POSSIBLE H24 By NOTAM WITH MIN PRIOR NOTICE 48HR. ONLY DURING OPERATING SKED OF LFRO ATS. </ARTextNL> </ ARTableRight> </ ARTableRow> < ARTableRow>
+<ARTableLeft>LF RZRTLANN2</ARTableLeft>
+<ARBlank></ARBlank>
+<ARTableMiddle>
+<ARDitto></ARDitto>
+</ARTableMiddle>
+<ARBlank></ARBlank>
+<ARTableRight>
+<ARText>02 00T 25 - 30 SEP 26. SEE NOTE</ARText>
+KARTEXTNL>ZRT ACTIVATION POSSIBLE H24 By NOTAM WITH MIN PRIOR NOTICE 48HR. ONLY DURING OPERATING SKED OF LFRO ATS. </ARTextNL>
+</ARTableRight>
+</ARlableRow> < ARTableRow>
+<ARTableLeft>LF RZRTLANNB</ARTableLeft>
+<ARBlank></ARBlank>
+<ARTableMiddle>
+<ARText>SFC-1000</ARText>
+</ARTableMiddle>
+<ARBlank></ARBlank>
+<ARTableRight>
+<ARText>02 OCT 25 - 30 SEP 26. SEE NOTE</ARText>
+<ARTextNL>ZRT ACTIVATION POSSIBLE H24. By NOTAM WITH MIN PRIOR NOTICE 48HR. ONLY DURING OPERATING SKED OF LFRO ATS.</ARTextNL> </ ARTableRight>
+</ARTableMiddle>
+<ARBlank>«/ARBlank>
+<ARTableRight>
+<ARText>SEE NOTE</ARText>
+<-Diamond></FDiamond>
+<ARTextNL>0830-11 &amp; 13-1530 MON-THU, 0830-13 FRI EX PH 15 SEP-15 JUN - OT By NOTAM</ARTextNL>
+</ARTableRight> </ ARTableRow>
+<ARTableRow>
+<ARTableLeft>LF R17A</ARTableLeft>
+<ARBlank></ARBlank>
+<ARTableMiddle>
+<ARText>SFC-FL95</ARText>
+<ARTextNL>A1: SFC/2500AMSL. A2: 2500AMSL/FL95</ARTextNL> </ ARTableMiddle>
+<ARBlank></ARBlank>
+<ARTableRight>
+<ARText>H24, 29 SEP 25-30 APR 27. SEE NOTE</ARText>
+</ARTableRight>
+</ARTableRow>
+<ARTableRow>
+<ARTableLeft>LF R17B</ARTableLeft>
+<ARBlank></ARBlank>
+<ARTableMiddle>
+<ARText>SFC-FL95</ARText>
+<ARTextNL>B1: SFC/2500AMSL. B2: 2500AMSL/FL95</ARTextNL> </ ARTableMiddle>
+<ARBlank></ARBLank>
+<ARITableRight>
+<ARDitto> ARDitto>
+</ARTableRight>
+<ARTableRow>
+<ARTableRow>
+<ARTableLeft>LF R170</ARTableLeft>
+<ARBlank>«/ARBlank>
+<ARTableMiddle>
+<ARText>SFC-FL95</ARText>
+<ARTeXENL>C1: SFC/2500AMSL. C2: 2500AMSL/FL95</ARTexENL>
+</ARTableMiddle>
+<ARBlank></ARBlank >
+<ARTableRight>
+<ARDitto>/ARDitto>
+</ARTableRight>
+<ARTableLeft>LF R17D</ARTableLeft>
+<ARBlank></ARBlank>
+<ARTableMiddle>

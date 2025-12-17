@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ERC XML Cleaner Tool</title>
+<link rel="icon" type="image/png" href="Roundel.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* ---------- Layout & theme ---------- */
+body { margin:0; background:linear-gradient(135deg,#0f172a,#1e293b); font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; color:#e5e7eb; display:flex; justify-content:center; align-items:center; padding:20px; min-height:100vh; }
+.app { background:#0b1020; border-radius:16px; width:100%; max-width:980px; padding:24px; box-shadow:0 25px 50px rgba(0,0,0,0.4); display:flex; flex-direction:column; gap:16px; }
+.header { display:flex; align-items:center; gap:12px; justify-content:center; }
+.logo { height:48px; object-fit:contain; filter:drop-shadow(0 0 6px rgba(96,165,250,0.4)); }
+.title { font-size:1.4rem; color:#60a5fa; margin:0; font-weight:600; }
+.file-row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+input[type="file"] { flex:1; background:#020617; border:1px solid #1e293b; color:#e5e7eb; padding:10px; border-radius:8px; }
+button { background:linear-gradient(135deg,#3b82f6,#2563eb); border:none; color:white; padding:10px 16px; font-weight:500; border-radius:8px; cursor:pointer; transition:filter .12s; }
+button:hover{ filter:brightness(1.08); }
+#status { color:#93c5fd; font-size:0.9rem; }
+textarea { width:100%; min-height:300px; background:#020617; color:#e5e7eb; border:1px solid #1e293b; border-radius:10px; padding:12px; resize:vertical; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.9rem; }
+.footer { font-size:.75rem; text-align:center; opacity:.65; }
+
+/* ---------- Popup: Review overlay ---------- */
+.review-overlay, .popup-overlay { position:fixed; inset:0; display:none; justify-content:center; align-items:center; z-index:9999; background:rgba(0,0,0,0.7); }
+.review-box { background:#0b1020; color:#e5e7eb; width:92%; max-width:1000px; max-height:85vh; overflow:auto; border-radius:12px; padding:18px; box-shadow:0 10px 30px rgba(0,0,0,0.6); }
+.review-header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
+.review-stats { font-size:0.95rem; color:#ffdcdc; }
+.preview-area { background:#071423; border:1px solid #12303a; padding:12px; border-radius:8px; color:#e6eef0; font-family:ui-monospace,Menlo,Consolas,monospace; white-space:pre-wrap; overflow:auto; max-height:60vh; }
+.preview-controls { margin-top:12px; display:flex; gap:8px; justify-content:flex-end; }
+
+/* Highlight classes */
+.highlight-remove { color:#ff6b6b; background:rgba(255,107,107,0.06); padding:2px 3px; border-radius:3px; font-weight:600; }
+.highlight-change { color:#ffd166; background:rgba(255,209,102,0.04); padding:2px 3px; border-radius:3px; }
+
+/* ---------- Existing smaller popup (ryan.png message) ---------- */
+.popup-box { background:#0b1020; border-radius:14px; padding:22px 26px; color:#e5e7eb; text-align:center; box-shadow:0 0 20px rgba(96,165,250,0.25); max-width:90%; }
+.popup-box img { max-width:240px; border-radius:8px; margin-bottom:12px; display:block; margin-left:auto; margin-right:auto; }
+.popup-box button { margin-top:14px; padding:8px 14px; border:none; background:#3b82f6; color:white; border-radius:6px; cursor:pointer; }
+
+/* Responsive tweaks */
+@media (max-width:700px) {
+  .file-row { flex-direction:column; }
+  .logo{height:40px;}
+  textarea { min-height:340px; font-size:1rem; }
+  .preview-area { max-height:50vh; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="header">
+    <img src="AIDU_crest_FrontPage_King.png" class="logo" alt="Logo">
+    <div>
+      <div class="title">ERC XML Cleaner Tool</div>
+      <div id="status">Select an XML file to preview changes automatically.</div>
+    </div>
+  </div>
+
+  <div class="file-row">
+    <input id="fileInput" type="file" accept=".xml">
+    <button id="processButton" onclick="manualProcess()">Process Now</button>
+    <button id="downloadBtn" style="display:none;" onclick="downloadCleaned()">Download Cleaned</button>
+  </div>
+
+  <textarea id="outputBox" placeholder="Cleaned XML will appear here after accepting changes..."></textarea>
+
+  <div class="footer">XML Normaliser • Deduplicator • Cleaner • Big Red Software Inc.</div>
+</div>
+
+<!-- Review Changes Popup (Option A) -->
+<div id="reviewOverlay" class="review-overlay">
+  <div class="review-box" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+    <div class="review-header">
+      <div>
+        <h3 id="reviewTitle" style="margin:0 0 6px 0;">Review changes before applying</h3>
+        <div id="changeSummary" class="review-stats">Preparing preview…</div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button onclick="acceptChanges()" style="background:#10b981">Accept Changes</button>
+        <button onclick="closeReview()" style="background:#ef4444">Cancel</button>
+      </div>
+    </div>
+
+    <div id="previewArea" class="preview-area"></div>
+
+    <div class="preview-controls">
+      <button onclick="downloadOriginal()" style="background:#6b7280">Download Original</button>
+      <button onclick="acceptChanges()" style="background:#3b82f6">Apply & Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Small popup for ryan.png message -->
+<div id="popupOverlay" class="popup-overlay">
+  <div class="popup-box">
+    <img id="popupImage" src="">
+    <div id="popupMessage" style="font-weight:600; margin-top:6px;"></div>
+    <button onclick="closePopup()">OK</button>
+  </div>
+</div>
+
+<script>
+/* ---------- Helpers ---------- */
+function escapeHtml(s) {
+  return s
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/\"/g,"&quot;")
+    .replace(/'/g,"&#39;");
+}
+
+/* Detect duplicates inside parentheses: returns true if duplicates exist */
+function parenthesesHasDuplicates(text) {
+  const items = text.split(",").map(s => s.trim()).filter(Boolean);
+  const set = new Set(items);
+  return set.size !== items.length;
+}
+
+/* Build highlighted HTML preview and stats */
+function analyzeAndHighlight(original) {
+  let counts = { seeNote:0, emergency:0, emptyParen:0, dupParen:0, emptyARText:0 };
+  let preview = escapeHtml(original);
+
+  preview = preview.replace(/SEE NOTE/gi, match => { counts.seeNote++; return `<span class="highlight-remove">${escapeHtml(match)}</span>`; });
+  preview = preview.replace(/EMERGENCY/gi, match => { counts.emergency++; return `<span class="highlight-remove">${escapeHtml(match)}</span>`; });
+  preview = preview.replace(/\(\s*\)/g, match => { counts.emptyParen++; return `<span class="highlight-remove">${escapeHtml(match)}</span>`; });
+
+  const parenRegex = /\(([^)]*)\)/g;
+  let m;
+  const duplicatesFound = [];
+  while ((m = parenRegex.exec(original)) !== null) {
+    const inner = m[1];
+    if (parenthesesHasDuplicates(inner)) {
+      duplicatesFound.push({ text: m[0], inner });
+      counts.dupParen++;
+    }
+  }
+  duplicatesFound.forEach(item => {
+    const escaped = escapeHtml(item.text);
+    preview = preview.replace(escaped, `<span class="highlight-change">${escaped}</span>`);
+  });
+
+  const emptyARRegex = /<\s*ARText\b[^>]*>\s*<\/\s*ARText\s*>/gi;
+  let emptyMatches = 0;
+  let em;
+  while ((em = emptyARRegex.exec(original)) !== null) { emptyMatches++; }
+  if (emptyMatches) { counts.emptyARText = emptyMatches; preview = preview.replace(/&lt;\s*ARText\b[^&]*&gt;\s*&lt;\/\s*ARText\s*&gt;/gi, match => `<span class="highlight-remove">${match}</span>`); }
+
+  const total = counts.seeNote + counts.emergency + counts.emptyParen + counts.dupParen + counts.emptyARText;
+  return { previewHtml: preview, counts, total };
+}
+
+/* ---------- State ---------- */
+let originalContent = "";
+let cleanedContent = "";
+let uploadedFileName = "";
+
+/* ---------- Auto-preview on file select ---------- */
+const fileInput = document.getElementById("fileInput");
+fileInput.addEventListener('change', () => {
+  const f = fileInput.files[0];
+  if (!f) return;
+  uploadedFileName = f.name || "cleaned.xml";
+
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    originalContent = ev.target.result || "";
+    const analysis = analyzeAndHighlight(originalContent);
+    document.getElementById('previewArea').innerHTML = analysis.previewHtml;
+    document.getElementById('changeSummary').innerText =
+      `Planned changes: ${analysis.total} (SEE NOTE: ${analysis.counts.seeNote}, EMERGENCY: ${analysis.counts.emergency}, empty parentheses: ${analysis.counts.emptyParen}, duplicates in parentheses: ${analysis.counts.dupParen}, empty <ARText>: ${analysis.counts.emptyARText})`;
+    if (analysis.total > 0) { openReview(); document.getElementById('status').innerText = `Detected ${analysis.total} change(s) — review recommended.`; }
+    else { document.getElementById('status').innerText = `No changes detected. You can still preview or process normally.`; }
+  };
+  reader.readAsText(f);
+});
+
+/* ---------- Review popup controls ---------- */
+function openReview() { document.getElementById('reviewOverlay').style.display = 'flex'; }
+function closeReview() { document.getElementById('reviewOverlay').style.display = 'none'; }
+function downloadOriginal() {
+  const blob = new Blob([originalContent], { type: 'application/xml' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = uploadedFileName || 'original.xml';
+  a.click();
+}
+
+/* ---------- ACCEPT CHANGES (apply cleaning) ---------- */
+function acceptChanges() {
+  // Start with original content
+  let content = originalContent;
+
+  // Normalize ARTextNL → ARText
+  content = content.replace(/ARTextNL/gi, "ARText");
+
+  // Remove SEE NOTE and EMERGENCY
+  content = content.replace(/SEE NOTE/gi, "");
+  content = content.replace(/EMERGENCY/gi, "");
+
+  // Remove empty parentheses
+  content = content.replace(/\(\s*\)/g, "");
+
+  // Deduplicate inside parentheses
+  content = content.replace(/\(([^)]*)\)/g, function(match, group) {
+    let items = group.split(",").map(s => s.trim()).filter(Boolean);
+    let unique = [...new Set(items)];
+    return unique.length ? "(" + unique.join(", ") + ")" : "";
+  });
+
+  // Split into lines and process each safely
+  const lines = content.split(/\r?\n/);
+  const out = [];
+
+  lines.forEach(line => {
+    if (line === null) return;
+    const trimmed = line.trim();
+    if (!trimmed) return;
+    if (/^page\s*\d+/i.test(trimmed)) return;
+    if (/^-+\s*\d+\s*-+/.test(trimmed)) return;
+
+    // If line contains ARText tag, extract inner content
+    if (/\<\s*ARText\b/i.test(trimmed)) {
+      let inner = trimmed
+        .replace(/<\s*ARText\b[^>]*>/gi, "")
+        .replace(/<\s*\/\s*ARText\s*>/gi, "")
+        .trim();
+      if (!inner) return; // remove empty ARText
+      out.push(`<ARText>${inner}</ARText>`);
+      return;
+    }
+
+    // If begins with another tag, leave as-is
+    if (trimmed.startsWith("<")) {
+      out.push(trimmed);
+      return;
+    }
+
+    // Plain text → wrap once
+    out.push(`<ARText>${trimmed}</ARText>`);
+  });
+
+  let final = out.join("\n");
+
+  /* 
+    FINAL NORMALISATION
+    - Remove only empty ARText tags
+    - Collapse multiple blank lines into one
+    - Trim leading/trailing whitespace
+  */
+  final = final
+    .replace(/<ARText>\s*<\/ARText>/g, "") // only remove empty ARText
+    .replace(/\n{2,}/g, "\n")             // collapse blank lines
+    .trim();
+
+  cleanedContent = final;
+  document.getElementById('outputBox').value = cleanedContent;
+  document.getElementById('downloadBtn').style.display = 'inline-block';
+  document.getElementById('status').innerText = 'Changes applied — cleaned XML shown.';
+
+  // close review overlay (if open)
+  closeReview();
+
+  // Optional Ryan.png popup
+  try {
+    showRyanPopup("All good lad", true);
+  } catch {
+    showRyanPopup("All good lad", true);
+  }
+}
+
+
+/* ---------- Download cleaned ---------- */
+function downloadCleaned() {
+  const blob = new Blob([cleanedContent || ""], { type: 'application/xml' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = uploadedFileName || 'cleaned.xml';
+  a.click();
+}
+
+/* ---------- Manual 'Process Now' button ---------- */
+function manualProcess() {
+  if (!originalContent) { alert("Select a file first (or drop it on the file control)."); return; }
+  acceptChanges();
+}
+
+/* ---------- Ryan.png popup (small) ---------- */
+function showRyanPopup(message, showImg) {
+  const overlay = document.getElementById('popupOverlay');
+  const img = document.getElementById('popupImage');
+  document.getElementById('popupMessage').innerText = message || "";
+  if (showImg) { img.src = 'ryan.png'; img.style.display = 'block'; } else { img.style.display = 'none'; }
+  overlay.style.display = 'flex';
+}
+function closePopup() { document.getElementById('popupOverlay').style.display = 'none'; }
+</script>
+</body>
+</html>
